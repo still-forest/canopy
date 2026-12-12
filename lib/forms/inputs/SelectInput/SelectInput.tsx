@@ -20,6 +20,8 @@ export interface SelectInputProps
   value?: string | null;
   className?: string;
   onChange: (value: string | null) => void;
+  /** Accessible label for the trigger, when there is no visible label. */
+  "aria-label"?: string;
 }
 
 export const SelectInput = ({
@@ -30,6 +32,7 @@ export const SelectInput = ({
   id,
   name,
   value,
+  "aria-label": ariaLabel,
   ...props
 }: SelectInputProps) => {
   const isOptionGroup = useMemo(() => options.some((option) => "options" in option), [options]);
@@ -53,7 +56,10 @@ export const SelectInput = ({
       {...props}
       value={value ?? ""}
     >
-      <SelectTrigger className={cn("w-full bg-input dark:bg-input border-input-border", className)}>
+      <SelectTrigger
+        aria-label={ariaLabel}
+        className={cn("w-full bg-input dark:bg-input border-input-border", className)}
+      >
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
       <SelectContent>
@@ -61,7 +67,7 @@ export const SelectInput = ({
           <SelectGroup key={optionGroup.label ?? `options-${index}`}>
             {optionGroup.label && <SelectLabel>{optionGroup.label}</SelectLabel>}
             {optionGroup.options.map((option) => (
-              <SelectItem key={option.value} value={option.value}>
+              <SelectItem disabled={option.disabled} key={option.value} value={option.value}>
                 {option.label}
               </SelectItem>
             ))}
