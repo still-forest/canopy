@@ -9,15 +9,15 @@
       @apply flex-col;
     }
 
-    &:has(> .tabs-mobile-nav) {
+    &:has(> .tabs-dropdown-nav) {
       @apply flex-col;
     }
 
-    .tabs-mobile-nav {
+    .tabs-dropdown-nav {
       @apply flex w-full items-center gap-2;
     }
 
-    .tabs-mobile-select {
+    .tabs-dropdown-select {
       @apply flex-1 min-w-0;
     }
 

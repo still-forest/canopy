@@ -57,12 +57,9 @@ export const OtherDefaultTab: Story = {
   ),
 };
 
-export const Mobile: Story = {
-  globals: {
-    viewport: { value: "mobile1", isRotated: false },
-  },
+export const Dropdown: Story = {
   render: () => (
-    <Tabs defaultValue="tab_1">
+    <Tabs defaultValue="tab_1" variant="dropdown">
       <Tabs.List>
         <Tabs.Trigger value="tab_1">Tab 1</Tabs.Trigger>
         <Tabs.Trigger value="tab_2">Tab 2</Tabs.Trigger>

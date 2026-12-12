@@ -1,12 +1,9 @@
 import { render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import "@testing-library/jest-dom";
 
 import userEvent from "@testing-library/user-event";
 import { Tabs } from "@/components";
-import { useIsMobile } from "@/hooks/useIsMobile";
-
-vi.mock("@/hooks/useIsMobile", () => ({ useIsMobile: vi.fn(() => false) }));
 
 describe("Tabs", () => {
   test("renders Tabs", async () => {
@@ -96,15 +93,10 @@ describe("Tabs", () => {
     expect(tab3Content.textContent).toBe("Tab the 3rd, at your service");
   });
 
-  describe("at mobile width", () => {
-    afterEach(() => {
-      vi.mocked(useIsMobile).mockReturnValue(false);
-    });
-
-    const renderMobileTabs = (onValueChange = vi.fn()) => {
-      vi.mocked(useIsMobile).mockReturnValue(true);
+  describe('with variant="dropdown"', () => {
+    const renderDropdownTabs = (onValueChange = vi.fn()) => {
       render(
-        <Tabs defaultValue="tab_1" onValueChange={onValueChange}>
+        <Tabs defaultValue="tab_1" onValueChange={onValueChange} variant="dropdown">
           <Tabs.List>
             <Tabs.Trigger value="tab_1">Tab 1</Tabs.Trigger>
             <Tabs.Trigger disabled value="tab_2">
@@ -121,7 +113,7 @@ describe("Tabs", () => {
     };
 
     test("replaces the tab buttons with a dropdown and previous/next buttons", () => {
-      renderMobileTabs();
+      renderDropdownTabs();
 
       expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
       expect(screen.getByRole("combobox", { name: "Select tab" })).toHaveTextContent("Tab 1");
@@ -132,7 +124,7 @@ describe("Tabs", () => {
 
     test("cycles through enabled tabs with the previous/next buttons", async () => {
       const user = userEvent.setup();
-      const onValueChange = renderMobileTabs();
+      const onValueChange = renderDropdownTabs();
       const select = screen.getByRole("combobox", { name: "Select tab" });
 
       await user.click(screen.getByRole("button", { name: "Next tab" }));
@@ -150,7 +142,7 @@ describe("Tabs", () => {
 
     test("selects a tab from the dropdown", async () => {
       const user = userEvent.setup();
-      const onValueChange = renderMobileTabs();
+      const onValueChange = renderDropdownTabs();
 
       await user.click(screen.getByRole("combobox", { name: "Select tab" }));
       await user.click(await screen.findByRole("option", { name: "Tab 3" }));
@@ -159,11 +151,10 @@ describe("Tabs", () => {
       expect(onValueChange).toHaveBeenLastCalledWith("tab_3", expect.anything());
     });
 
-    test("can be opted out of with collapseOnMobile={false}", () => {
-      vi.mocked(useIsMobile).mockReturnValue(true);
+    test("renders tab buttons with the default variant", () => {
       render(
-        <Tabs defaultValue="tab_1">
-          <Tabs.List collapseOnMobile={false}>
+        <Tabs defaultValue="tab_1" variant="default">
+          <Tabs.List>
             <Tabs.Trigger value="tab_1">Tab 1</Tabs.Trigger>
             <Tabs.Trigger value="tab_2">Tab 2</Tabs.Trigger>
           </Tabs.List>
