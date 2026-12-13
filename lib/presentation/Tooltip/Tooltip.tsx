@@ -23,7 +23,7 @@ const Tooltip: TooltipComponent = ({ children, open, onOpenChange, ...props }) =
   );
 };
 
-const Trigger = ({ cursor = "pointer", className, ...props }: TooltipTriggerProps) => (
+const Trigger = ({ cursor = "arrow", className, ...props }: TooltipTriggerProps) => (
   <TooltipTrigger
     className={cn(
       cursor === "arrow" && "cursor-default",
