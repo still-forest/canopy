@@ -56,3 +56,22 @@ export const OtherDefaultTab: Story = {
     </Tabs>
   ),
 };
+
+export const Dropdown: Story = {
+  render: () => (
+    <Tabs defaultValue="tab_1">
+      <Tabs.List variant="dropdown">
+        <Tabs.Trigger value="tab_1">Tab 1</Tabs.Trigger>
+        <Tabs.Trigger value="tab_2">Tab 2</Tabs.Trigger>
+        <Tabs.Trigger disabled value="tab_3">
+          Tab 3 (disabled)
+        </Tabs.Trigger>
+        <Tabs.Trigger value="tab_4">Tab 4</Tabs.Trigger>
+      </Tabs.List>
+      <Tabs.Content value="tab_1">{sampleParagraphText}</Tabs.Content>
+      <Tabs.Content value="tab_2">{sampleText}</Tabs.Content>
+      <Tabs.Content value="tab_3">{sampleLongText}</Tabs.Content>
+      <Tabs.Content value="tab_4">{sampleParagraphText}</Tabs.Content>
+    </Tabs>
+  ),
+};

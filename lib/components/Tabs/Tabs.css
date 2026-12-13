@@ -9,6 +9,22 @@
       @apply flex-col;
     }
 
+    &:has(> .tabs-dropdown-nav) {
+      @apply flex-col;
+    }
+
+    .tabs-dropdown-nav {
+      @apply flex w-full items-center gap-2;
+    }
+
+    .tabs-dropdown-select {
+      @apply flex-1 min-w-0;
+    }
+
+    .tabs-list[hidden] {
+      @apply hidden;
+    }
+
     .tabs-list {
       @apply bg-muted rounded-lg p-[3px] text-muted-foreground inline-flex w-fit items-center justify-center;
       @apply gap-1;
