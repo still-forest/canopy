@@ -182,7 +182,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  rollup: 4.64.12
+  rollup: 4.70.2
 
 importers:
 
@@ -1687,7 +1687,7 @@ packages:
     resolution: {integrity: sha512-sHGIxCuydUbd2Rr3eg5TQqXSIA5Gi7esaC0T+v1Wr4n2jbJMXb9r133pRajV+5HM3dgr0bJIQQPO6ZxXabFTYQ==}
     engines: {node: '>=14.0.0'}
     peerDependencies:
-      rollup: 4.64.12
+      rollup: 4.70.2
     peerDependenciesMeta:
       rollup:
         optional: true
@@ -3435,7 +3435,7 @@ packages:
       '@vue/language-core': ^3.1.5
       esbuild: '*'
       rolldown: '*'
-      rollup: 4.64.12
+      rollup: 4.70.2
       typescript: '>=4'
       vite: '>=3'
       webpack: ^4 || ^5
@@ -3471,7 +3471,7 @@ packages:
       bun-types-no-globals: '*'
       esbuild: '*'
       rolldown: '*'
-      rollup: 4.64.12
+      rollup: 4.70.2
       unloader: '*'
       vite: '*'
       webpack: '*'
@@ -3540,7 +3540,7 @@ packages:
     resolution: {integrity: sha512-1bXUz836sWq6ewEMQre3ZtNFVfZk/92DppgCCKP8tWx/NWwV2wHuXlRHb2TztHjbikPxvyAGLGu7hVh94Plwww==}
     peerDependencies:
       '@microsoft/api-extractor': '>=7'
-      rollup: 4.64.12
+      rollup: 4.70.2
       vite: '>=3'
     peerDependenciesMeta:
       '@microsoft/api-extractor':
