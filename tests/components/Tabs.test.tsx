@@ -167,4 +167,47 @@ describe("Tabs", () => {
       expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
     });
   });
+
+  describe("count", () => {
+    test("renders a badge next to the label only when provided", () => {
+      render(
+        <Tabs defaultValue="tab_1">
+          <Tabs.List>
+            <Tabs.Trigger count={3} value="tab_1">
+              Tab 1
+            </Tabs.Trigger>
+            <Tabs.Trigger count={0} value="tab_2">
+              Tab 2
+            </Tabs.Trigger>
+            <Tabs.Trigger value="tab_3">Tab 3</Tabs.Trigger>
+          </Tabs.List>
+        </Tabs>,
+      );
+
+      expect(screen.getByRole("tab", { name: "Tab 1 3" }).querySelector(".badge")).toHaveTextContent("3");
+      expect(screen.getByRole("tab", { name: "Tab 2 0" }).querySelector(".badge")).toHaveTextContent("0");
+      expect(screen.getByRole("tab", { name: "Tab 3" }).querySelector(".badge")).toBeNull();
+    });
+
+    test("includes the count in the dropdown variant's labels", async () => {
+      const user = userEvent.setup();
+      render(
+        <Tabs defaultValue="tab_1">
+          <Tabs.List variant="dropdown">
+            <Tabs.Trigger count={3} value="tab_1">
+              Tab 1
+            </Tabs.Trigger>
+            <Tabs.Trigger value="tab_2">Tab 2</Tabs.Trigger>
+          </Tabs.List>
+        </Tabs>,
+      );
+
+      const select = screen.getByRole("combobox", { name: "Select tab" });
+      expect(select).toHaveTextContent("Tab 1 (3)");
+
+      await user.click(select);
+      expect(await screen.findByRole("option", { name: "Tab 1 (3)" })).toBeInTheDocument();
+      expect(screen.getByRole("option", { name: "Tab 2" })).toBeInTheDocument();
+    });
+  });
 });

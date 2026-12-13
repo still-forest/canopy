@@ -75,3 +75,45 @@ export const Dropdown: Story = {
     </Tabs>
   ),
 };
+
+export const WithCounts: Story = {
+  render: () => (
+    <Tabs defaultValue="inbox">
+      <Tabs.List>
+        <Tabs.Trigger count={12} value="inbox">
+          Inbox
+        </Tabs.Trigger>
+        <Tabs.Trigger count={0} value="drafts">
+          Drafts
+        </Tabs.Trigger>
+        <Tabs.Trigger value="archive">Archive</Tabs.Trigger>
+      </Tabs.List>
+      <Tabs.Content value="inbox">{sampleParagraphText}</Tabs.Content>
+      <Tabs.Content value="drafts">{sampleText}</Tabs.Content>
+      <Tabs.Content value="archive">{sampleLongText}</Tabs.Content>
+    </Tabs>
+  ),
+};
+
+export const DropdownWithCounts: Story = {
+  render: () => (
+    <Tabs defaultValue="inbox">
+      <Tabs.List variant="dropdown">
+        <Tabs.Trigger count={12} value="inbox">
+          Inbox
+        </Tabs.Trigger>
+        <Tabs.Trigger count={0} value="drafts">
+          Drafts
+        </Tabs.Trigger>
+        <Tabs.Trigger count={3} disabled value="spam">
+          Spam
+        </Tabs.Trigger>
+        <Tabs.Trigger value="archive">Archive</Tabs.Trigger>
+      </Tabs.List>
+      <Tabs.Content value="inbox">{sampleParagraphText}</Tabs.Content>
+      <Tabs.Content value="drafts">{sampleText}</Tabs.Content>
+      <Tabs.Content value="spam">{sampleLongText}</Tabs.Content>
+      <Tabs.Content value="archive">{sampleLongText}</Tabs.Content>
+    </Tabs>
+  ),
+};

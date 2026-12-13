@@ -71,6 +71,11 @@
       }
     }
 
+    .tabs-trigger-count {
+      @apply px-1 min-w-[20px];
+      /* 20px = circle */
+    }
+
     .tabs-content {
       @apply text-sm flex-1 outline-none;
     }
