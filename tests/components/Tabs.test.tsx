@@ -96,8 +96,8 @@ describe("Tabs", () => {
   describe('with variant="dropdown"', () => {
     const renderDropdownTabs = (onValueChange = vi.fn()) => {
       render(
-        <Tabs defaultValue="tab_1" onValueChange={onValueChange} variant="dropdown">
-          <Tabs.List>
+        <Tabs defaultValue="tab_1" onValueChange={onValueChange}>
+          <Tabs.List variant="dropdown">
             <Tabs.Trigger value="tab_1">Tab 1</Tabs.Trigger>
             <Tabs.Trigger disabled value="tab_2">
               Tab 2
@@ -153,8 +153,8 @@ describe("Tabs", () => {
 
     test("renders tab buttons with the default variant", () => {
       render(
-        <Tabs defaultValue="tab_1" variant="default">
-          <Tabs.List>
+        <Tabs defaultValue="tab_1">
+          <Tabs.List variant="default">
             <Tabs.Trigger value="tab_1">Tab 1</Tabs.Trigger>
             <Tabs.Trigger value="tab_2">Tab 2</Tabs.Trigger>
           </Tabs.List>

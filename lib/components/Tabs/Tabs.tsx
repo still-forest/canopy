@@ -18,29 +18,17 @@ import { cn } from "@/utils";
 
 type TabValue = TabsPrimitive.Tab.Value;
 
-export type TabsVariant = "default" | "dropdown";
-
-interface TabsContextValue {
-  value: TabValue | undefined;
-  variant: TabsVariant;
-}
-
-const TabsContext = createContext<TabsContextValue>({ value: undefined, variant: "default" });
-
-export interface TabsProps extends TabsPrimitive.Root.Props {
-  /** `dropdown` replaces the tab buttons with a dropdown and previous/next buttons. Defaults to `default`. */
-  variant?: TabsVariant;
-}
+// Base UI keeps the active value private, so Tabs mirrors it for Tabs.List's dropdown variant.
+const TabsValueContext = createContext<TabValue | undefined>(undefined);
 
 function Tabs({
   className,
   orientation = "horizontal",
-  variant = "default",
   value,
   defaultValue,
   onValueChange,
   ...props
-}: TabsProps) {
+}: TabsPrimitive.Root.Props) {
   // Mirror the active value so the dropdown variant can display it, while leaving Base UI in charge of state.
   const [trackedValue, setTrackedValue] = useState<TabValue>(defaultValue ?? value ?? 0);
   const currentValue = value !== undefined ? value : trackedValue;
@@ -51,12 +39,11 @@ function Tabs({
   };
 
   return (
-    <TabsContext.Provider value={{ value: currentValue, variant }}>
+    <TabsValueContext.Provider value={currentValue}>
       <TabsPrimitive.Root
         className={cn("tabs group/tabs", className)}
         data-orientation={orientation}
         data-slot="tabs"
-        data-variant={variant}
         defaultValue={defaultValue}
         onValueChange={handleValueChange}
         orientation={orientation}
@@ -65,7 +52,7 @@ function Tabs({
         {...(orientation === "horizontal" && { "data-horizontal": true })}
         {...props}
       />
-    </TabsContext.Provider>
+    </TabsValueContext.Provider>
   );
 }
 
@@ -90,10 +77,17 @@ function collectTabOptions(children: ReactNode): TabOption[] {
   });
 }
 
-function TabsList({ className, children, ...props }: TabsPrimitive.List.Props) {
+export type TabsListVariant = "default" | "dropdown";
+
+export interface TabsListProps extends TabsPrimitive.List.Props {
+  /** `dropdown` replaces the tab buttons with a dropdown and previous/next buttons. Defaults to `default`. */
+  variant?: TabsListVariant;
+}
+
+function TabsList({ className, children, variant = "default", ...props }: TabsListProps) {
   const listRef = useRef<HTMLDivElement>(null);
   const selectId = useId();
-  const { value: currentValue, variant } = useContext(TabsContext);
+  const currentValue = useContext(TabsValueContext);
   const options = useMemo(() => collectTabOptions(children), [children]);
   const collapsed = variant === "dropdown" && options.length > 0;
 
@@ -160,6 +154,7 @@ function TabsList({ className, children, ...props }: TabsPrimitive.List.Props) {
           className,
         )}
         data-slot="tabs-list"
+        data-variant={variant}
         hidden={collapsed}
         ref={listRef}
         {...props}

@@ -1,2 +1,2 @@
-export type { TabsProps, TabsVariant } from "./Tabs";
+export type { TabsListProps, TabsListVariant } from "./Tabs";
 export { Tabs } from "./Tabs";
