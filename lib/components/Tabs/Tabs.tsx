@@ -15,6 +15,7 @@ import "./Tabs.css";
 import { Button } from "@/buttons";
 import { SelectInput } from "@/forms/inputs/SelectInput";
 import { cn } from "@/utils";
+import { Badge } from "../Badge";
 
 type TabValue = TabsPrimitive.Tab.Value;
 
@@ -71,9 +72,10 @@ function textContent(node: ReactNode): string {
 
 function collectTabOptions(children: ReactNode): TabOption[] {
   return Children.toArray(children).flatMap((child) => {
-    if (!isValidElement<TabsPrimitive.Tab.Props>(child) || child.props.value === undefined) return [];
-    const { value, children: label, disabled } = child.props;
-    return [{ value, label: textContent(label as ReactNode).trim() || String(value), disabled: !!disabled }];
+    if (!isValidElement<TabsTriggerProps>(child) || child.props.value === undefined) return [];
+    const { value, children, count, disabled } = child.props;
+    const label = textContent(children as ReactNode).trim() || String(value);
+    return [{ value, label: count === undefined ? label : `${label} (${count})`, disabled: !!disabled }];
   });
 }
 
@@ -165,7 +167,12 @@ function TabsList({ className, children, variant = "default", ...props }: TabsLi
   );
 }
 
-function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
+export interface TabsTriggerProps extends TabsPrimitive.Tab.Props {
+  /** Shown as a badge next to the label when provided. */
+  count?: number;
+}
+
+function TabsTrigger({ className, count, children, ...props }: TabsTriggerProps) {
   return (
     <TabsPrimitive.Tab
       className={cn(
@@ -175,7 +182,10 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
       )}
       data-slot="tabs-trigger"
       {...props}
-    />
+    >
+      {children}
+      {count !== undefined && <Badge className="tabs-trigger-count" label={String(count)} size="xs" variant="muted" />}
+    </TabsPrimitive.Tab>
   );
 }
 
