@@ -23,6 +23,25 @@ export const Default: Story = {
   },
 };
 
+export const WithComplexDescription: Story = {
+  render: () => (
+    <Placeholder
+      description={
+        <>
+          Get started by creating your first item.{" "}
+          <a className="font-bold hover:underline" href="/">
+            Do it now!
+          </a>
+        </>
+      }
+      icon={<Inbox />}
+      title="No items yet"
+    >
+      <Button size="sm">Create Item</Button>
+    </Placeholder>
+  ),
+};
+
 export const WithChildren: Story = {
   render: () => (
     <Placeholder description="Get started by creating your first item." icon={<Inbox />} title="No items yet">

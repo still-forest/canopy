@@ -5,7 +5,7 @@ import { cn } from "@/utils";
 interface PlaceholderProps {
   icon: ReactElement<ComponentProps<"svg">>;
   title?: string;
-  description?: string;
+  description?: string | ReactNode;
   children?: ReactNode;
   compact?: boolean;
 }
