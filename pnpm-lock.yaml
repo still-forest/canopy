@@ -277,8 +277,8 @@ importers:
         specifier: 19.3.1
         version: 19.3.1(react@19.3.1)
       release-it:
-        specifier: 21.2.0
-        version: 21.2.0(@types/node@26.6.11)(magicast@0.5.5)
+        specifier: 21.3.0
+        version: 21.3.0(@types/node@26.6.11)(magicast@0.5.5)
       storybook:
         specifier: 10.6.11
         version: 10.6.11(@types/react@19.3.4)(prettier@3.10.2)(react@19.3.1)
@@ -3142,8 +3142,8 @@ packages:
     resolution: {integrity: sha512-6tDA8g98We0zd0GvVeMT9arEOnTw9qM03L9cJXaCjrip1OO764RDBLBfrB4cwzNGDj5OA5ioymC9GkizgWJDUg==}
     engines: {node: '>=8'}
 
-  release-it@21.2.0:
-    resolution: {integrity: sha512-3VQ4bfHm89eG1dFtlfITE065w2VXysJ7dtMaYvrghV91nG+blpDHWSLx+lcAbY0eQ1pVwy9hRtbShNWhbTv4ow==}
+  release-it@21.3.0:
+    resolution: {integrity: sha512-VxZgLND3X79Hdwpf7IOayKJJO7QYEAcxdFoi3cLeG5x3gLSf6V/wh8XGmg3TQp0eBsBI94uwNmp46svSHFl52g==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     hasBin: true
 
@@ -6165,7 +6165,7 @@ snapshots:
       indent-string: 4.0.0
       strip-indent: 3.0.0
 
-  release-it@21.2.0(@types/node@26.6.11)(magicast@0.5.5):
+  release-it@21.3.0(@types/node@26.6.11)(magicast@0.5.5):
     dependencies:
       '@inquirer/prompts': 8.8.2(@types/node@26.6.11)
       '@octokit/rest': 22.0.1
